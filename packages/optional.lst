@@ -25,7 +25,6 @@ strace
 
 # Media, Recording, Editing & Music
 mpv
-vlc
 kodi
 obs-studio
 gpu-screen-recorder
