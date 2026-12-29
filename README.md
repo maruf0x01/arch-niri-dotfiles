@@ -46,7 +46,7 @@ cd ~/arch-niri-dotfiles
   - Magic SysRq enabled (`/etc/sysctl.d/99-sysrq.conf` → `kernel.sysrq = 1`) for safe emergency reboot (`Alt + PrtSc + R E I S U B`)
   - ZRAM swap (`/etc/systemd/zram-generator.conf`)
   - Waydroid touchpad gesture passthrough (`/etc/udev/rules.d/99-uinput-waydroid.rules` + `~/.local/bin/waydroid-gestures.py`)
-- **Optional Apps (`packages/optional*.lst` & `packages/flatpak.lst`):** Browsers, IDEs (`antigravity-ide`, `vscode`), dev toolchains (`nodejs`, `rust`, `jdk`, `dotnet`, `python`), media/recording (`mpv`, `vlc`, `obs-studio`, `kdenlive`, `spotify`, `spotatui`), `waydroid`, `qbittorrent`, `veracrypt`, `remmina`, `timeshift`, Flatpaks (`Discord`, `ZapZap`, `Ferdium`)
+- **Optional Apps (`packages/optional*.lst` & `packages/flatpak.lst`):** Browsers, IDEs (`antigravity-ide`, `vscode`), dev toolchains (`nodejs`, `rust`, `jdk`, `dotnet`, `python`), media/recording (`mpv`, `vlc`, `obs-studio`, `kdenlive`, `spotify`, `spotatui`), `waydroid`, `qbittorrent`, `veracrypt`, `remmina`, `timeshift`, Flatpak (`Discord`)
 
 ---
 
