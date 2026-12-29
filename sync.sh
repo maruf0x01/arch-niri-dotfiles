@@ -61,7 +61,7 @@ for f in .zshrc .p10k.zsh .bashrc .bash_profile; do
 done
 
 # 2. Local helper scripts (only clean text scripts, never huge binaries)
-for f in ghostty-start waydroid-gestures.py; do
+for f in ghostty-start waydroid-gestures.py dotfiles-auto-backup; do
     [[ -f "$HOME/.local/bin/$f" ]] && cp -a "$HOME/.local/bin/$f" "$DOT/.local/bin/$f"
 done
 
@@ -100,7 +100,8 @@ fi
 copy_cfg_file "Pinta/settings.xml"
 copy_cfg_file "Pinta/palette.txt"
 # Custom systemd user units (excluding Hyprland unit)
-for u in remove-waydroid-desktop.service Universal-Mpris-LyricServer.service; do
+for u in remove-waydroid-desktop.service Universal-Mpris-LyricServer.service \
+         arch-dotfiles-backup.service arch-dotfiles-backup.timer; do
     copy_cfg_file "systemd/user/$u"
 done
 

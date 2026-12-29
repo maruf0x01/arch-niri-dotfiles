@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Arch + Niri + DMS dotfiles auto-backup every 24 hours
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=10m
+Persistent=true
+Unit=arch-dotfiles-backup.service
+
+[Install]
+WantedBy=timers.target

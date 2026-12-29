@@ -66,6 +66,7 @@ CORE_USER_SERVICES=(
     wireplumber.service
     gnome-keyring-daemon.socket
     xdg-user-dirs.service
+    arch-dotfiles-backup.timer
 )
 
 for svc in "${CORE_USER_SERVICES[@]}"; do

@@ -4,6 +4,8 @@
 # Base & Build Tools
 base-devel
 git
+github-cli
+libnotify
 rsync
 wget
 curl

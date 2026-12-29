@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Portable launcher invoked by systemd user unit arch-dotfiles-backup.service
+
+set -euo pipefail
+
+candidates=()
+[[ -n "${DOTFILES_REPO_DIR:-}" ]] && candidates+=("$DOTFILES_REPO_DIR")
+candidates+=(
+    "$HOME/arch-niri-dotfiles"
+    "$HOME/fix2"
+)
+
+for dir in "${candidates[@]}"; do
+    if [[ -x "$dir/auto-backup.sh" && -d "$dir/.git" ]]; then
+        exec "$dir/auto-backup.sh"
+    fi
+done
+
+echo "[arch-dotfiles-backup] Could not find dotfiles repo in: ${candidates[*]}" >&2
+exit 1

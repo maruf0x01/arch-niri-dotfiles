@@ -78,14 +78,21 @@ cd ~/arch-niri-dotfiles
 
 ---
 
-## Keeping Your Backup Updated
+## Keeping Your Backup Updated (Manual & Auto 24h)
 
-Whenever you change your Niri, DMS, Zsh, Ghostty, or app configs, run:
+An automatic **24-hour systemd user timer** (`arch-dotfiles-backup.timer`) is included and enabled by default. Every 24 hours (with `Persistent=true` so missed runs catch up after wake/boot), it runs `auto-backup.sh` to:
+1. Sync live configs via `sync.sh` (automatically stripping tokens/secrets and running a secret scan)
+2. Skip cleanly if nothing changed or if offline
+3. Commit and push updates to GitHub automatically
 
+Check timer status or run an immediate backup anytime:
 ```bash
-./sync.sh
-git status
-git add -A && git commit -m "chore: sync dotfiles" && git push
+systemctl --user status arch-dotfiles-backup.timer
+systemctl --user start arch-dotfiles-backup.service
+journalctl --user -u arch-dotfiles-backup.service -n 20
 ```
 
-`sync.sh` automatically strips secrets (such as API tokens), replaces your home directory with `__HOME__` so the repo stays portable for any username, updates `plugins.lock.json`, and runs an automated secret scan.
+Or run manually:
+```bash
+./auto-backup.sh
+```
