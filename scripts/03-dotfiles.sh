@@ -87,24 +87,29 @@ fi
 
 # 6b. Optional: Download full Wallpaper & Live Wallpaper packs from GitHub Release
 INSTALL_WALLPAPER_PACK="${INSTALL_WALLPAPER_PACK:-0}"
-WP_RELEASE_BASE="${WP_RELEASE_BASE:-https://github.com/maruf0x01/arch-niri-dotfiles/releases/download/wallpapers-v1}"
+WP_RELEASE_API="${WP_RELEASE_API:-https://api.github.com/repos/maruf0x01/arch-niri-dotfiles/releases/tags/wallpapers-v1}"
 
 if [[ "$INSTALL_WALLPAPER_PACK" == "1" ]]; then
     log_info "Downloading full Wallpaper & Live Wallpaper packs from GitHub Release (wallpapers-v1)..."
     run_cmd mkdir -p "$HOME/Pictures"
-    for archive in wallpapers.tar live-wallpapers.tar; do
-        url="${WP_RELEASE_BASE}/${archive}"
-        if [[ "$DRY_RUN" == "1" ]]; then
-            log_info "[DRY-RUN] curl -fL \"$url\" | tar -xf - -C \"$HOME/Pictures\""
+    if [[ "$DRY_RUN" == "1" ]]; then
+        log_info "[DRY-RUN] Fetch all .tar assets from $WP_RELEASE_API -> extract into $HOME/Pictures/"
+    else
+        mapfile -t asset_urls < <(curl -fsSL "$WP_RELEASE_API" | jq -r '.assets[] | select(.name | endswith(".tar")) | .browser_download_url' 2>/dev/null || true)
+        if [[ ${#asset_urls[@]} -eq 0 ]]; then
+            log_warn "Could not list assets from $WP_RELEASE_API (offline or release unavailable)."
         else
-            log_info "Fetching & extracting ${archive} -> ~/Pictures/ ..."
-            if curl -fL --progress-bar "$url" | tar -xf - -C "$HOME/Pictures"; then
-                log_ok "Extracted ${archive}."
-            else
-                log_warn "Failed to download/extract ${archive}. Retry manually: curl -fL \"$url\" | tar -xf - -C ~/Pictures"
-            fi
+            for url in "${asset_urls[@]}"; do
+                name="$(basename "$url")"
+                log_info "Fetching & extracting ${name} -> ~/Pictures/ ..."
+                if curl -fL --progress-bar "$url" | tar -xf - -C "$HOME/Pictures"; then
+                    log_ok "Extracted ${name}."
+                else
+                    log_warn "Failed to download/extract ${name}. Retry manually: curl -fL \"$url\" | tar -xf - -C ~/Pictures"
+                fi
+            done
         fi
-    done
+    fi
 fi
 
 # 7. Restore clean UI dconf settings (GTK dark mode, Nautilus, cursor, file chooser)
