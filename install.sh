@@ -14,6 +14,7 @@ source "$REPO_DIR/scripts/lib.sh"
 MODE="interactive"
 INSTALL_OPTIONAL=1
 INSTALL_FLATPAK=1
+INSTALL_WALLPAPER_PACK=1
 DOTFILES_ONLY=0
 
 usage() {
@@ -21,10 +22,11 @@ usage() {
 Usage: ./install.sh [OPTIONS]
 
 Options:
-  --all            Install Core + Optional packages, Flatpaks, dotfiles, system tweaks & plugins (non-interactive)
-  --core-only      Install ONLY Core Niri + DMS desktop, dotfiles, system tweaks & plugins (skip optional apps)
+  --all            Install Core + Optional packages, Flatpaks, wallpapers pack, dotfiles, system tweaks & plugins
+  --core-only      Install ONLY Core Niri + DMS desktop, dotfiles, system tweaks & plugins (skip optional apps & 2.6GB pack)
   --dotfiles-only  Restore ONLY dotfiles, wallpapers, symlinks & dconf (skip package installation)
   --no-flatpak     Skip Flatpak apps
+  --no-wallpapers  Skip downloading the 2.6GB full Wallpaper & Live Wallpaper release pack
   --yes, -y        Auto-confirm prompts
   --dry-run        Preview actions without modifying the system
   -h, --help       Show this help message
@@ -33,10 +35,11 @@ EOF
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --all)           MODE="all"; AUTO_YES=1; INSTALL_OPTIONAL=1; INSTALL_FLATPAK=1 ;;
-        --core-only)     MODE="core"; INSTALL_OPTIONAL=0; INSTALL_FLATPAK=0 ;;
-        --dotfiles-only) MODE="dotfiles"; DOTFILES_ONLY=1 ;;
+        --all)           MODE="all"; AUTO_YES=1; INSTALL_OPTIONAL=1; INSTALL_FLATPAK=1; INSTALL_WALLPAPER_PACK=1 ;;
+        --core-only)     MODE="core"; INSTALL_OPTIONAL=0; INSTALL_FLATPAK=0; INSTALL_WALLPAPER_PACK=0 ;;
+        --dotfiles-only) MODE="dotfiles"; DOTFILES_ONLY=1; INSTALL_WALLPAPER_PACK=0 ;;
         --no-flatpak)    INSTALL_FLATPAK=0 ;;
+        --no-wallpapers) INSTALL_WALLPAPER_PACK=0 ;;
         --yes|-y)        AUTO_YES=1 ;;
         --dry-run)       DRY_RUN=1 ;;
         -h|--help)       usage; exit 0 ;;
@@ -45,7 +48,7 @@ while [[ $# -gt 0 ]]; do
     shift
 done
 
-export DRY_RUN AUTO_YES INSTALL_OPTIONAL INSTALL_FLATPAK
+export DRY_RUN AUTO_YES INSTALL_OPTIONAL INSTALL_FLATPAK INSTALL_WALLPAPER_PACK
 
 require_non_root
 require_arch
@@ -72,12 +75,21 @@ if [[ "$MODE" == "interactive" && "$AUTO_YES" != "1" ]]; then
     echo
     read -r -p "$(echo -e "${BOLD}Select [1/2/3]${RESET} (default: 1): ")" choice || true
     case "${choice:-1}" in
-        1) INSTALL_OPTIONAL=1; INSTALL_FLATPAK=1; DOTFILES_ONLY=0 ;;
-        2) INSTALL_OPTIONAL=0; INSTALL_FLATPAK=0; DOTFILES_ONLY=0 ;;
-        3) DOTFILES_ONLY=1 ;;
+        1)
+            INSTALL_OPTIONAL=1
+            INSTALL_FLATPAK=1
+            DOTFILES_ONLY=0
+            if confirm "Download full 2.6GB Wallpaper & Live Wallpaper pack from GitHub Releases?" "y"; then
+                INSTALL_WALLPAPER_PACK=1
+            else
+                INSTALL_WALLPAPER_PACK=0
+            fi
+            ;;
+        2) INSTALL_OPTIONAL=0; INSTALL_FLATPAK=0; INSTALL_WALLPAPER_PACK=0; DOTFILES_ONLY=0 ;;
+        3) DOTFILES_ONLY=1; INSTALL_WALLPAPER_PACK=0 ;;
         *) log_err "Invalid choice."; exit 1 ;;
     esac
-    export INSTALL_OPTIONAL INSTALL_FLATPAK
+    export INSTALL_OPTIONAL INSTALL_FLATPAK INSTALL_WALLPAPER_PACK
 fi
 
 if [[ "$DOTFILES_ONLY" == "1" ]]; then

@@ -32,6 +32,7 @@ cd ~/arch-niri-dotfiles
 | `./install.sh --core-only` | Core Niri + DMS + Zsh + Ghostty + Configs only (skips heavy optional apps) |
 | `./install.sh --dotfiles-only` | Restore dotfiles, wallpapers, symlinks & dconf only |
 | `./install.sh --no-flatpak` | Skip Flatpak apps |
+| `./install.sh --no-wallpapers` | Skip downloading the 2.6 GB Wallpaper & Live Wallpaper release pack |
 | `./install.sh --dry-run` | Preview every action without modifying your system |
 
 ---
@@ -47,6 +48,7 @@ cd ~/arch-niri-dotfiles
   - ZRAM swap (`/etc/systemd/zram-generator.conf`)
   - Waydroid touchpad gesture passthrough (`/etc/udev/rules.d/99-uinput-waydroid.rules` + `~/.local/bin/waydroid-gestures.py`)
 - **Optional Apps (`packages/optional*.lst` & `packages/flatpak.lst`):** Browsers, IDEs (`antigravity-ide`, `vscode`), dev toolchains (`nodejs`, `rust`, `jdk`, `dotnet`, `python`), media/recording (`mpv`, `obs-studio`, `kdenlive`, `spotify`, `spotatui`), `waydroid`, `qbittorrent`, `veracrypt`, `remmina`, `timeshift`, Flatpaks (`Discord`, `VLC`)
+- **Wallpapers & Live Wallpapers:** Active wallpapers are included in `assets/wallpapers/`; the full `~/Pictures/Wallpaper` (~1.9 GB) and `~/Pictures/Live Wallpapers` (~734 MB) collection is hosted on [GitHub Releases (`wallpapers-v1`)](https://github.com/maruf0x01/arch-niri-dotfiles/releases/tag/wallpapers-v1) and automatically downloaded by `install.sh` (skip anytime with `--no-wallpapers`).
 
 ---
 

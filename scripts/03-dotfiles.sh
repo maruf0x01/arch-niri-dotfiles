@@ -78,11 +78,33 @@ fi
 
 # 6. Restore Wallpapers
 if [[ -d "$ASSETS_SRC/wallpapers" ]]; then
-    log_info "Restoring wallpapers to ~/Pictures/Wallpaper/..."
+    log_info "Restoring default active wallpapers to ~/Pictures/Wallpaper/..."
     run_cmd mkdir -p "$HOME/Pictures/Wallpaper"
     if [[ "$DRY_RUN" != "1" ]]; then
         cp -an "$ASSETS_SRC/wallpapers/." "$HOME/Pictures/Wallpaper/"
     fi
+fi
+
+# 6b. Optional: Download full Wallpaper & Live Wallpaper packs from GitHub Release
+INSTALL_WALLPAPER_PACK="${INSTALL_WALLPAPER_PACK:-0}"
+WP_RELEASE_BASE="${WP_RELEASE_BASE:-https://github.com/maruf0x01/arch-niri-dotfiles/releases/download/wallpapers-v1}"
+
+if [[ "$INSTALL_WALLPAPER_PACK" == "1" ]]; then
+    log_info "Downloading full Wallpaper & Live Wallpaper packs from GitHub Release (wallpapers-v1)..."
+    run_cmd mkdir -p "$HOME/Pictures"
+    for archive in wallpapers.tar live-wallpapers.tar; do
+        url="${WP_RELEASE_BASE}/${archive}"
+        if [[ "$DRY_RUN" == "1" ]]; then
+            log_info "[DRY-RUN] curl -fL \"$url\" | tar -xf - -C \"$HOME/Pictures\""
+        else
+            log_info "Fetching & extracting ${archive} -> ~/Pictures/ ..."
+            if curl -fL --progress-bar "$url" | tar -xf - -C "$HOME/Pictures"; then
+                log_ok "Extracted ${archive}."
+            else
+                log_warn "Failed to download/extract ${archive}. Retry manually: curl -fL \"$url\" | tar -xf - -C ~/Pictures"
+            fi
+        fi
+    done
 fi
 
 # 7. Restore clean UI dconf settings (GTK dark mode, Nautilus, cursor, file chooser)
