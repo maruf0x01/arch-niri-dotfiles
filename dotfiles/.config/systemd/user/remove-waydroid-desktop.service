@@ -1,0 +1,9 @@
+[Unit]
+Description=Remove Waydroid desktop entries
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/find %h/.local/share/applications -maxdepth 1 -name 'waydroid*.desktop' -delete
+
+[Install]
+WantedBy=default.target

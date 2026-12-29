@@ -1,0 +1,131 @@
+# Core Niri + DMS (Dux Modular Shell) Desktop Environment
+# Official Arch Linux repositories
+
+# Base & Build Tools
+base-devel
+git
+rsync
+wget
+curl
+jq
+gum
+pv
+unzip
+unrar
+7zip
+lzip
+
+# Wayland Compositor & DMS Shell
+niri
+dux-shell
+dux-gop
+quickshell
+xwayland-satellite
+uwsm
+matugen
+awww
+cliphist
+grim
+slurp
+brightnessctl
+cava
+polkit-gnome
+gnome-keyring
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+accountsservice
+
+# Display Manager
+sddm
+qt6-wayland
+qt6-virtualkeyboard
+qt6ct
+
+# Audio (PipeWire)
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+libpulse
+pavucontrol
+sof-firmware
+gst-libav
+gst-plugin-gtk
+gst-plugin-pipewire
+gst-plugin-va
+gst-plugins-base
+gst-plugins-good
+gst-plugins-bad
+gst-plugins-ugly
+
+# Intel GPU / Hardware / Power
+intel-media-driver
+libva-intel-driver
+libva-utils
+vulkan-intel
+mesa-utils
+power-profiles-daemon
+fprintd
+libinput-tools
+zram-generator
+
+# Networking & Bluetooth
+networkmanager
+network-manager-applet
+nm-connection-editor
+wpa_supplicant
+bluez
+bluez-utils
+blueman
+
+# Shell, Terminal & Core CLI
+zsh
+ghostty
+eza
+fzf
+zoxide
+btop
+htop
+fastfetch
+yazi
+neovim
+vim
+nano
+tldr
+man-db
+xclip
+inotify-tools
+pacman-contrib
+
+# File Managers & Core GUI Apps
+nautilus
+dolphin
+loupe
+gnome-text-editor
+tumbler
+kimageformats
+gvfs-mtp
+udiskie
+ntfs-3g
+exfatprogs
+btrfs-progs
+
+# Themes & Appearance
+adw-gtk-theme
+breeze
+gnome-themes-extra
+nwg-look
+nwg-displays
+
+# Fonts
+inter-font
+noto-fonts
+noto-fonts-emoji
+otf-font-awesome
+ttf-dejavu
+ttf-fira-code
+ttf-firacode-nerd
+ttf-jetbrains-mono-nerd
+ttf-roboto

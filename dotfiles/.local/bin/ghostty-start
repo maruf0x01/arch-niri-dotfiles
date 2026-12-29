@@ -1,0 +1,3 @@
+#!/bin/bash
+fastfetch
+exec /usr/bin/zsh

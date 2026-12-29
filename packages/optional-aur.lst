@@ -1,0 +1,24 @@
+# Optional AUR Packages (installed via yay)
+# Excludes stacher7 and Hyprland / ML4W leftovers
+
+# Browsers
+brave-bin
+google-chrome
+helium-browser-bin
+
+# IDEs & Dev
+antigravity-ide
+visual-studio-code-bin
+xampp
+
+# Music & Wallpapers
+spotify
+spotatui-bin
+mpvpaper
+waypaper
+
+# Utilities & Eye-Candy
+ventoy-bin
+peaclock
+tty-clock
+python-screeninfo

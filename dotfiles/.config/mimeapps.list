@@ -1,0 +1,28 @@
+[Default Applications]
+image/avif=org.gnome.Loupe.desktop
+image/bmp=org.gnome.Loupe.desktop
+image/gif=org.gnome.Loupe.desktop
+image/jpeg=org.gnome.Loupe.desktop
+image/png=org.gnome.Loupe.desktop
+image/svg+xml=org.gnome.Loupe.desktop
+image/webp=org.gnome.Loupe.desktop
+text/html=google-chrome.desktop
+x-scheme-handler/about=google-chrome.desktop
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+x-scheme-handler/ivlyrics-updater=ivlyrics-updater.desktop
+x-scheme-handler/mailto=firefox.desktop
+x-scheme-handler/unknown=google-chrome.desktop
+
+[Added Associations]
+image/avif=org.gnome.Loupe.desktop;
+image/bmp=org.gnome.Loupe.desktop;
+image/gif=org.gnome.Loupe.desktop;
+image/jpeg=org.gnome.Loupe.desktop;
+image/png=org.gnome.Loupe.desktop;
+image/svg+xml=org.gnome.Loupe.desktop;
+image/webp=org.gnome.Loupe.desktop;
+x-scheme-handler/mailto=dms-open.desktop;firefox.desktop;
+application/octet-stream=org.neovim.nvim.desktop;
+
+[Removed Associations]

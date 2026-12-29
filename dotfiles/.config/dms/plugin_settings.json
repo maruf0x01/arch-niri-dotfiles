@@ -1,0 +1,176 @@
+{
+  "dankBatteryAlerts": {
+    "enabled": true
+  },
+  "gitmojiLauncher": {
+    "enabled": true
+  },
+  "lyricsOnPanel": {
+    "enabled": true
+  },
+  "dankHyprlandWindows": {
+    "enabled": true
+  },
+  "dankClight": {
+    "enabled": true
+  },
+  "dankStickerSearch": {
+    "enabled": false
+  },
+  "dankGifSearch": {
+    "enabled": false
+  },
+  "fullscreenPowerMenu": {
+    "enabled": true,
+    "menuOpacity": 20
+  },
+  "catWidget": {
+    "enabled": true
+  },
+  "musicLyrics": {
+    "enabled": true,
+    "musixmatchToken": ""
+  },
+  "dankSystemDoctor": {
+    "enabled": false
+  },
+  "mpvpaperWallpaper": {
+    "enabled": true,
+    "panscanValue": 1,
+    "monitorPaths": {
+      "eDP-1": "__HOME__/Live/3476813944_VSTHEMES-ORG/Hypnotic Eyes1.mp4"
+    },
+    "allMonitors": true,
+    "allMonitorsPath": "__HOME__/Live/3476813944_VSTHEMES-ORG/Hypnotic Eyes1.mp4"
+  },
+  "linuxWallpaperEngine": {
+    "enabled": true,
+    "playlistIntervalMinutes": 1
+  },
+  "quickCapture": {
+    "enabled": true,
+    "micDevice": "default_input",
+    "systemAudioDevice": "default_output",
+    "recordingBackend": "auto",
+    "recordingCodec": "auto",
+    "recordingQuality": "high",
+    "recordingScreenTarget": "screen"
+  },
+  "wallpaperCarousel": {
+    "enabled": false,
+    "overlayOpacity": 80
+  },
+  "emojiLauncher": {
+    "enabled": true,
+    "recentEmojis": "󰼴,🖤,🫠"
+  },
+  "networkIndicator": {
+    "enabled": true
+  },
+  "shazam": {
+    "enabled": true,
+    "source": "auto"
+  },
+  "dmsconky": {
+    "addedApps": [
+      {
+        "exec": "spotify-launcher",
+        "icon": "spotify-launcher",
+        "name": "Spotify (Launcher)"
+      }
+    ]
+  },
+  "audioFx": {
+    "enabled": true,
+    "on": true,
+    "form": "bars",
+    "depth": 300,
+    "sideInset": 0,
+    "taperWidth": 1,
+    "bands": 100,
+    "smoothing": 12,
+    "colorChoice": "primary",
+    "sensitivity": 50,
+    "noiseReduction": 80,
+    "frameRate": 60,
+    "glowOn": true,
+    "glowMode": "bands",
+    "glowStrength": 300,
+    "glowFps": 60,
+    "edge": "bottom",
+    "discForm": "blob",
+    "bgOpacity": 0,
+    "fgOpacity": 100,
+    "glowBloom": 100,
+    "glowThreshold": 0,
+    "glowColor": "image",
+    "glowColors": "hue",
+    "glowIdle": "breathe",
+    "taper": true,
+    "gap": 4
+  },
+  "enderPulse": {
+    "enabled": true,
+    "variants": [
+      {
+        "id": "builtin_output",
+        "name": "System output",
+        "audioTarget": "system",
+        "audioBackend": "auto",
+        "customAudioSource": "",
+        "icon": "volume_up",
+        "description": "EnderPulse audio source: System output"
+      },
+      {
+        "id": "builtin_microphone",
+        "name": "Microphone input",
+        "audioTarget": "microphone",
+        "audioBackend": "auto",
+        "customAudioSource": "",
+        "icon": "mic",
+        "description": "EnderPulse audio source: Microphone input"
+      }
+    ],
+    "mode": "spectrum",
+    "barLength": 200,
+    "palette": "material",
+    "bandCount": 48,
+    "smoothing": 90,
+    "glow": 45,
+    "backgroundOpacity": 12
+  },
+  "orbitBluetooth": {
+    "enabled": false,
+    "keysOffered": true
+  },
+  "desktopBackup": {
+    "enabled": true,
+    "config": {
+      "appearance": true,
+      "customPaths": [],
+      "destination": "__HOME__/Backups/Desktop",
+      "destinationMount": {
+        "fsType": "btrfs",
+        "root": "/@home",
+        "source": "/dev/nvme0n1p2",
+        "target": "/home"
+      },
+      "extraLocalCopy": false,
+      "hyprland": true,
+      "indicatorStyle": "timer",
+      "inventory": true,
+      "keep": 3,
+      "showAge": true,
+      "version": 1,
+      "wallpapers": true
+    }
+  },
+  "timeUntil": {
+    "enabled": true,
+    "targetTimestamp": "2026-12-19",
+    "label": "ICPC"
+  },
+  "dcalUpcoming": {
+    "enabled": true
+  }
+}

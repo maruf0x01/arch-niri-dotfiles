@@ -1,0 +1,98 @@
+{
+  "wallpaperPath": "__HOME__/Pictures/Wallpaper/full-moon-forest-night-dark-starry-sky-5k-8k-7952x5304-1684.jpg",
+  "weatherLocation": "",
+  "weatherCoordinates": "24.8632559,89.3684835",
+  "lockScreenAutoPositions": {
+    "eDP-1": {
+      "width": 1920,
+      "height": 1200,
+      "positions": {}
+    }
+  },
+  "wallpaperPathLight": "__HOME__/Pictures/Wallpaper/space-2.jpg",
+  "wallpaperPathDark": "__HOME__/Pictures/Wallpaper/space-2.jpg",
+  "dockPins": {
+    "dock": []
+  },
+  "trayItemOrder": [
+    "blueman",
+    "nm-applet",
+    "spotify-client"
+  ],
+  "recentColors": [
+    "#00f8ff",
+    "#ff0000",
+    "#00ffff",
+    "#4b0082",
+    "#574b0082"
+  ],
+  "showThirdPartyPlugins": true,
+  "enabledGpuPciIds": [
+    "8086:46a8"
+  ],
+  "lastPlayerIdentity": "Chrome",
+  "hyprlandOutputSettings": {
+    "eDP-1": {}
+  },
+  "activeConfigProfile": "profile_1797768018084_9iaddfu",
+  "desktopWidgetGridSettings": {
+    "eDP-1": {
+      "enabled": true,
+      "size": 80
+    }
+  },
+  "launcherLastQuery": "mus",
+  "launcherQueryHistory": [
+    "mus",
+    "way",
+    "fi",
+    "wa",
+    "he",
+    "t",
+    "a",
+    "h",
+    "re",
+    "an",
+    "w",
+    "f",
+    "c",
+    "pu",
+    "m",
+    "vs",
+    "se",
+    "cla",
+    "sp",
+    "s",
+    "to",
+    "ant",
+    "x",
+    "xam",
+    "note",
+    "ay",
+    "st",
+    "no",
+    "spo",
+    "k",
+    "onion",
+    "tor",
+    "mi",
+    "ob",
+    "mis",
+    "downloa",
+    "ve",
+    "dSEDRFHTjdey6izr7u8odp69-0r7[;ofu.gmjxn vbzx",
+    "dcal",
+    "pi",
+    "v",
+    "h3",
+    "br",
+    "ch",
+    "do",
+    "dow",
+    "ga",
+    "wy",
+    "ko",
+    "qr"
+  ],
+  "configVersion": 8
+}

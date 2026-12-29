@@ -1,0 +1,5 @@
+# Optional Flatpak Apps (Flathub)
+# Excludes Newelle, Music Keyboard, ML4W leftovers, and duplicate VLC
+com.discordapp.Discord
+com.rtosta.zapzap
+org.ferdium.Ferdium

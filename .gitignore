@@ -1,0 +1,25 @@
+# Never commit secrets, caches, backups, or private data
+*.bak
+*.backup*
+*.log
+*.swp
+.DS_Store
+
+# Sensitive / personal app state
+**/client.yml
+**/remmina.pref
+**/prefs
+**/.zsh_history
+**/.bash_history
+**/cookies*
+**/Login Data*
+**/*token*
+**/*secret*
+**/.env
+**/.env.*
+
+# Runtime caches / build artifacts
+**/__pycache__/
+**/.venv/
+**/node_modules/
+**/.cache/

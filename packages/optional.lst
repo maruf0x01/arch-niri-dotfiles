@@ -1,0 +1,71 @@
+# Optional Official Arch Linux Packages
+# Excludes Hyprland / ML4W leftovers
+
+# Browsers
+firefox
+torbrowser-launcher
+
+# Development & Runtimes
+nodejs
+npm
+pnpm
+rust
+jdk-openjdk
+dotnet-runtime-10.0
+python-pip
+python-pipx
+python-evdev
+python-websockets
+cmake
+android-tools
+cli11
+jemalloc
+openexr
+strace
+
+# Media, Recording, Editing & Music
+mpv
+vlc
+kodi
+obs-studio
+gpu-screen-recorder
+wf-recorder
+guvcview
+kdenlive
+pinta
+imagemagick
+perl-image-exiftool
+songrec
+yt-dlp
+
+# Communication
+telegram-desktop
+
+# Android, Remote, Security & Utilities
+waydroid
+qbittorrent
+veracrypt
+remmina
+freerdp
+krdc
+timeshift
+flatpak
+cups
+cups-pk-helper
+system-config-printer
+vnstat
+nethogs
+arp-scan
+smartmontools
+usbutils
+tesseract
+tesseract-data-eng
+khal
+
+# Extra Terminals, Shells & Eye-Candy
+alacritty
+kitty
+konsole
+fish
+cmatrix
+figlet
