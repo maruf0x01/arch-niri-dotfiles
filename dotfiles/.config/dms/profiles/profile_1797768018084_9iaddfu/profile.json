@@ -321,6 +321,7 @@
         "islandSatelliteGap": 12
       }
     ],
+    "batteryPopoutStyle": "ring",
     "dockConfigs": [
       {
         "id": "dock",
@@ -569,7 +570,7 @@
     },
     "motionDuration": 0,
     "cursorSettings": {
-      "theme": "System Default",
+      "theme": "breeze_cursors",
       "size": 24,
       "niri": {
         "hideWhenTyping": true,
@@ -608,7 +609,8 @@
     "powerActionHoldDuration": 0.25,
     "powerMenuGridLayout": true,
     "centeringMode": "geometric",
-    "notepadAutoSave": true
+    "notepadAutoSave": true,
+    "screenshotScrollInterval": 30
   },
   "session": {
     "materialWallpapers": {},

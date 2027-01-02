@@ -41,15 +41,16 @@
       "size": 80
     }
   },
-  "launcherLastQuery": "mus",
+  "launcherLastQuery": "a",
   "launcherQueryHistory": [
+    "a",
+    "vls",
     "mus",
     "way",
     "fi",
     "wa",
     "he",
     "t",
-    "a",
     "h",
     "re",
     "an",
@@ -91,8 +92,7 @@
     "dow",
     "ga",
     "wy",
-    "ko",
-    "qr"
+    "ko"
   ],
   "configVersion": 8
 }
